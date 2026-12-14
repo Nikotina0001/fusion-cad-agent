@@ -1,5 +1,25 @@
 # Fusion Modeling & Engineering Agent
 
+This fork of [mattward5500/fusion-modeling-agent](https://github.com/mattward5500/fusion-modeling-agent) adds [`fusion-360`](.claude/skills/fusion-360/SKILL.md), a portable skill for **Codex, Claude Code and DeepSeek Harness**. The original modeling and rendering skills remain available below.
+
+## Install the portable Fusion skill
+
+[Download fusion-360-skill.zip](https://github.com/Nikotina0001/fusion-modeling-agent/raw/refs/heads/main/fusion-360-skill.zip) and extract the enclosed `fusion-360` folder into your host's skills directory. The paths below start at your home folder.
+
+| Host | Installed entry point |
+| --- | --- |
+| Codex | `~/.codex/skills/fusion-360/SKILL.md` |
+| Claude Code | `~/.claude/skills/fusion-360/SKILL.md` |
+| DeepSeek Harness | `~/.dsh/skills/fusion-360/SKILL.md` |
+
+Connect your host to [Fusion MCP](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-FusionDesktopMcp/files/ADSKMCP_FusionDesktopMcp_connecting_to_the_fusion_mcp_server_html.html). If your host lacks a native connector, see [local Python adapter setup](.claude/skills/fusion-360/references/mcp.md). Keep endpoint settings and project details local. Start a fresh session and try a read-only check.
+
+> Use fusion-360 to report the active design, material, volume and mass. Make no changes.
+
+The skill checks simple property changes through MCP without a full screenshot sequence. It also covers [parametric parts and assemblies](.claude/skills/fusion-360/references/modeling.md) and [native drawings, hole patterns, title blocks and export checks](.claude/skills/fusion-360/references/drawings.md). Use `python tools/package_skill.py fusion-360` to rebuild the ZIP from this checkout.
+
+## Original modeling and rendering toolkit
+
 An Agent Skill and project reference library for Claude and Autodesk Fusion. It covers modeling standards, engineering design patterns, manufacturing, the Fusion API, and validation. The Assembly Catalog lets you narrow a project to a few reference models before importing geometry.
 
 **Following the video?** The [v0.1.0 Video companion release](https://github.com/mattward5500/fusion-modeling-agent/releases/tag/v0.1.0) preserves the tutorial version and includes the three skill ZIPs.
@@ -8,12 +28,12 @@ An Agent Skill and project reference library for Claude and Autodesk Fusion. It 
 
 In a **local Claude Code session** with Git and Python 3.9 or newer, paste:
 
-> Set up https://github.com/mattward5500/fusion-modeling-agent on this computer. Follow the repository's setup steps, download the starter Blender references, and check what I still need to enable in Fusion.
+> Set up https://github.com/Nikotina0001/fusion-modeling-agent on this computer. Follow the repository's setup steps, download the starter Blender references, and check what I still need to enable in Fusion.
 
 Claude can use your existing checkout or clone the repository into a folder you can access. If your session starts elsewhere, open the checkout as the active project so Claude Code loads the included instructions and skills. If you prefer to run setup yourself:
 
 ```sh
-git clone https://github.com/mattward5500/fusion-modeling-agent.git
+git clone https://github.com/Nikotina0001/fusion-modeling-agent.git
 cd fusion-modeling-agent
 python3 tools/setup_project.py
 claude

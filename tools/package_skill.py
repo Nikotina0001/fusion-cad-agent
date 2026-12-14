@@ -1,4 +1,4 @@
-"""Build Claude's upload ZIP with a single skill folder at the archive root."""
+"""Build a portable skill ZIP with a single skill folder at the archive root."""
 import argparse
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("skill", nargs="?", default="fusion-modeling",
-                        choices=("fusion-modeling", "blender-product-rendering", "fusion-rendering"))
+                        choices=("fusion-modeling", "fusion-360", "blender-product-rendering", "fusion-rendering"))
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     source = ROOT / ".claude" / "skills" / args.skill
