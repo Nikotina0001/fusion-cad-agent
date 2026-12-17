@@ -10,6 +10,12 @@ Based on [fusion-modeling-agent by mattward5500](https://github.com/mattward5500
 | Claude Code or Claude Desktop on the Fusion computer | Inspect and edit live designs through Fusion MCP |
 | ChatGPT or Claude in a browser | Plan features, review supplied sketches, and draft Fusion scripts from the included guidance |
 
+## Hybrid Fusion workflow
+
+Start every live Fusion task with **Fusion MCP**. Use it to inspect the active design, make requested changes, and verify the result.
+
+Use **Computer Use** to interact with the Fusion interface only when a required step is unavailable through MCP or is still blocked after troubleshooting. Limit the UI interaction to that step, then return to MCP to continue and verify when available.
+
 ## Live Fusion setup
 
 Open a design in Autodesk Fusion on your computer. Enable **Preferences → General → API → Fusion MCP Server** and keep Fusion running. Copy the **URL link** next to the port field. Use that URL even if its port differs from the value in the field. The documented default is `http://127.0.0.1:27182/mcp`. [Autodesk setup guide](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-FusionDesktopMcp/files/ADSKMCP_FusionDesktopMcp_connecting_to_the_fusion_mcp_server_html.html)
