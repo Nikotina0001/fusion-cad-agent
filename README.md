@@ -1,69 +1,78 @@
-# Fusion Modeling & Engineering Agent
+# Fusion CAD Agent for ChatGPT and Claude
 
-This fork of [mattward5500/fusion-modeling-agent](https://github.com/mattward5500/fusion-modeling-agent) adds [`fusion-360`](.claude/skills/fusion-360/SKILL.md), a portable skill for **Codex, Claude Code and DeepSeek Harness**. The original modeling and rendering skills remain available below.
+Use **ChatGPT or Claude** to plan parametric models, review sketches, and prepare engineering drawings for Autodesk Fusion 360. On a computer running Fusion, **Codex in the ChatGPT desktop app** and **Claude Code or Claude Desktop** can also inspect and edit the active design through Fusion MCP.
 
-## Install the portable Fusion skill
+Based on [fusion-modeling-agent by mattward5500](https://github.com/mattward5500/fusion-modeling-agent), which provides the modeling, rendering, and assembly-reference workflows. This independent edition includes the portable [Fusion 360 skill](.claude/skills/fusion-360/SKILL.md) and retains the original [MIT License](LICENSE).
 
-[Download fusion-360-skill.zip](https://github.com/Nikotina0001/fusion-modeling-agent/raw/refs/heads/main/fusion-360-skill.zip) and extract the enclosed `fusion-360` folder into your host's skills directory. The paths below start at your home folder.
-
-| Host | Installed entry point |
+| Where you work | What you can do |
 | --- | --- |
-| Codex | `~/.codex/skills/fusion-360/SKILL.md` |
-| Claude Code | `~/.claude/skills/fusion-360/SKILL.md` |
-| DeepSeek Harness | `~/.dsh/skills/fusion-360/SKILL.md` |
+| ChatGPT desktop with local Codex, or Codex CLI | Inspect and edit live designs through Fusion MCP |
+| Claude Code or Claude Desktop on the Fusion computer | Inspect and edit live designs through Fusion MCP |
+| ChatGPT or Claude in a browser | Plan features, review supplied sketches, and draft Fusion scripts from the included guidance |
 
-Connect your host to [Fusion MCP](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-FusionDesktopMcp/files/ADSKMCP_FusionDesktopMcp_connecting_to_the_fusion_mcp_server_html.html). If your host lacks a native connector, see [local Python adapter setup](.claude/skills/fusion-360/references/mcp.md). Keep endpoint settings and project details local. Start a fresh session and try a read-only check.
+## Live Fusion setup
 
-> Use fusion-360 to report the active design, material, volume and mass. Make no changes.
+Open a design in Autodesk Fusion on your computer. Enable **Preferences → General → API → Fusion MCP Server** and keep Fusion running. The default endpoint is `http://127.0.0.1:27182/mcp`. Use the port shown in Fusion preferences if you changed it. [Autodesk setup guide](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-FusionDesktopMcp/files/ADSKMCP_FusionDesktopMcp_connecting_to_the_fusion_mcp_server_html.html)
 
-The skill checks simple property changes through MCP without a full screenshot sequence. It also covers [parametric parts and assemblies](.claude/skills/fusion-360/references/modeling.md) and [native drawings, hole patterns, title blocks and export checks](.claude/skills/fusion-360/references/drawings.md). Use `python tools/package_skill.py fusion-360` to rebuild the ZIP from this checkout.
+### ChatGPT desktop and Codex
 
-## Original modeling and rendering toolkit
+1. Download [fusion-360-skill.zip](fusion-360-skill.zip) and extract its `fusion-360` folder into `~/.agents/skills/`. For a single checkout, use `.agents/skills/` at the repository root. Restart the client if the skill does not appear. [Codex skill locations](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+2. In the ChatGPT desktop app, open **Settings → MCP servers → Add server**. Name it `autodesk-fusion`, choose **Streamable HTTP**, and enter the Fusion endpoint. Save and restart. For Codex CLI, run the command below. [OpenAI MCP setup](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
 
-An Agent Skill and project reference library for Claude and Autodesk Fusion. It covers modeling standards, engineering design patterns, manufacturing, the Fusion API, and validation. The Assembly Catalog lets you narrow a project to a few reference models before importing geometry.
+   ```sh
+   codex mcp add autodesk-fusion --url http://127.0.0.1:27182/mcp
+   ```
 
-**Following the video?** The [v0.1.0 Video companion release](https://github.com/mattward5500/fusion-modeling-agent/releases/tag/v0.1.0) preserves the tutorial version and includes the three skill ZIPs.
+3. Start a local Codex session on the Fusion computer and try the read-only prompt below.
+
+### Claude Code and Claude Desktop
+
+- **Claude Code.** Start Claude Code in this checkout and approve the Fusion connection from [`.mcp.json`](.mcp.json). The project skills load from `.claude/skills/`. If you only want the portable skill, extract [fusion-360-skill.zip](fusion-360-skill.zip) into `~/.claude/skills/` and run `claude mcp add --transport http autodesk-fusion http://127.0.0.1:27182/mcp` in your working project. [Claude Code skills](https://code.claude.com/docs/en/skills#choose-where-skills-load) · [Claude Code MCP setup](https://code.claude.com/docs/en/mcp)
+- **Claude Desktop.** Install **Autodesk Fusion** from the connector directory on the computer running Fusion. Enable the connector in your conversation. If your account supports custom skills, upload [fusion-360-skill.zip](fusion-360-skill.zip) through **Customize → Skills**. [Autodesk connector setup](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-FusionDesktopMcp/files/ADSKMCP_FusionDesktopMcp_connecting_to_the_fusion_mcp_server_html.html) · [Claude skill setup](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+
+### Try a read-only check
+
+> Use the Fusion 360 workflow to report the active design, material, volume, and mass. Make no changes.
+
+The skill also covers [parametric parts and assemblies](.claude/skills/fusion-360/references/modeling.md) and [native engineering drawings and exports](.claude/skills/fusion-360/references/drawings.md). For DeepSeek Harness, extract the same ZIP into `~/.dsh/skills/`. See the [MCP guide](.claude/skills/fusion-360/references/mcp.md) for clients that use the optional local Python adapter.
+
+## ChatGPT and Claude in a browser
+
+Start with [the engineering project instructions](Claude_Project_Instructions.md). Paste them into your project instructions or chat, then attach your brief, dimensioned sketch, and relevant [modeling references](.claude/skills/fusion-modeling/references/). Ask for a feature plan, a list of named parameters, or a Fusion Python script you can review and run locally. The included Fusion MCP endpoint is loopback-only.
+
+If your workspace offers skill uploads, add the [Fusion 360 ZIP](fusion-360-skill.zip) or the [modeling ZIP](fusion-modeling-skill.zip). Use the Skills area in ChatGPT or **Customize → Skills** in Claude. [ChatGPT skill availability](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) · [Claude skill setup](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 
 ## Set up from the GitHub link
 
-In a **local Claude Code session** with Git and Python 3.9 or newer, paste:
-
-> Set up https://github.com/Nikotina0001/fusion-modeling-agent on this computer. Follow the repository's setup steps, download the starter Blender references, and check what I still need to enable in Fusion.
-
-Claude can use your existing checkout or clone the repository into a folder you can access. If your session starts elsewhere, open the checkout as the active project so Claude Code loads the included instructions and skills. If you prefer to run setup yourself:
+Clone the repository for the full reference library, project skills, and local tooling. Run setup with Git and Python 3.9 or newer.
 
 ```sh
-git clone https://github.com/Nikotina0001/fusion-modeling-agent.git
-cd fusion-modeling-agent
-python3 tools/setup_project.py
-claude
+git clone https://github.com/Nikotina0001/fusion-cad-agent.git
+cd fusion-cad-agent
+python tools/setup_project.py
 ```
 
-The checkout already contains **Fusion Modeling**, **Blender Product Rendering**, **Fusion Rendering** for fallback stills, the project instructions, the starter Assembly Catalog, and the Fusion MCP configuration. The setup command creates the local working folders. When Blender is available, setup downloads about 66 MB of CC0 references: Terlenka fabric, a studio HDRI, and an importable radio model. It verifies the files and reuses them on subsequent runs. Add `--offline` to set up without downloads. [Claude Code project skills](https://code.claude.com/docs/en/skills#choose-where-skills-load) · [Claude project instructions in a checkout](https://code.claude.com/docs/en/memory)
+The setup creates local working folders. When Blender is available, it downloads and verifies about 66 MB of CC0 references for rendering. Add `--offline` to skip downloads. Open this directory as your project in local Codex or Claude Code. For the full skill set in Codex, copy the skill folders from `.claude/skills/` into `.agents/skills/` at the repository root. For design jobs, point the session to the [engineering project instructions](Claude_Project_Instructions.md).
 
-**One-time app setup.** Install and sign in to Fusion, open a design, then enable **Preferences → General → API → Fusion MCP Server**. Claude Code asks you to approve the project connection to Fusion's default local port when you open the checkout. Install Blender for the full visualization workflow. If setup cannot find Blender, it skips the starter Blender downloads and you can render stills in Fusion. After connecting, test Fusion on a scratch document. [Autodesk connection instructions](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-FusionDesktopMcp/files/ADSKMCP_FusionDesktopMcp_connecting_to_the_fusion_mcp_server_html.html) · [Blender downloads](https://www.blender.org/download/)
-
-**Using Claude in a browser?** You can still give Claude the link and follow its setup guidance. To configure a Claude Project, paste [Claude Project Instructions](Claude_Project_Instructions.md) into **Set project instructions**, upload the seven [context files](.claude/skills/fusion-modeling/references/), and optionally install the [modeling ZIP](fusion-modeling-skill.zip), [Blender ZIP](blender-product-rendering-skill.zip), or [Fusion still-render fallback ZIP](fusion-rendering-skill.zip) via **Customize → Skills**. Use a local session or a connected desktop tool for Fusion and Blender execution. [Claude Project setup](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects) · [Claude Skill setup](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
-
-**Following the tutorial?** The [reference download guide](Reference_Downloads.md) links to editable Blender studio scenes, animation examples, and optional Autodesk CAD batches. The Autodesk batch is only needed when you choose to retrieve a model from it.
+Rebuild any of the skill ZIPs with `python tools/package_skill.py <skill-name>`. The [reference download guide](Reference_Downloads.md) lists Blender scenes, animation examples, and optional Autodesk CAD batches. The original [v0.1.0 video companion release](https://github.com/mattward5500/fusion-modeling-agent/releases/tag/v0.1.0) contains the tutorial version.
 
 ## Start a modeling job
 
-1. Describe the product, what it needs to do, and any fixed size or hardware constraints. If you start without a brief, Claude asks what you want to model.
-2. Claude checks the Assembly Catalog and recommends up to three models or components, with batch numbers, IDs, and the files to retrieve.
-3. Give Claude a sketch or open an existing Fusion freeform model. Claude uses it to define the design intent, plan editable features, and build and validate the design when live Fusion access is available.
+1. Describe the product, what it needs to do, and any fixed size or hardware constraints. If you start without a brief, the assistant asks what you want to model.
+2. The assistant checks the Assembly Catalog and recommends up to three models or components, with batch numbers, IDs, and the files to retrieve.
+3. Give the assistant a sketch or open an existing Fusion freeform model. The assistant uses it to define the design intent, plan editable features, and build and validate the design when live Fusion access is available.
 
-You can start with **“Let’s model something.”** A more specific opening is **“I want a desktop Bluetooth speaker with room for two drivers and a removable rear plate.”** Claude uses that brief to search before it asks for design geometry. See [Modeling Workflow](.claude/skills/fusion-modeling/references/Modeling_Workflow.md) for both input routes.
+You can start with **“Let’s model something.”** A more specific opening is **“I want a desktop Bluetooth speaker with room for two drivers and a removable rear plate.”** The assistant uses that brief to search before it asks for design geometry. See [Modeling Workflow](.claude/skills/fusion-modeling/references/Modeling_Workflow.md) for both input routes.
 
 ## Render and animate in Blender
 
-The [Blender skill](.claude/skills/blender-product-rendering/) is included in Claude Code checkouts. Use the [skill ZIP](blender-product-rendering-skill.zip) for manual installation, or rebuild it with `python3 tools/package_skill.py blender-product-rendering`.
+The [Blender skill](.claude/skills/blender-product-rendering/) is included in the repository. Use the [skill ZIP](blender-product-rendering-skill.zip) for manual installation, or rebuild it with `python3 tools/package_skill.py blender-product-rendering`.
 
 Give the session access to Blender, the model, and your local `02_Blender_References` folder. After modeling in Fusion, use the Blender skill for studio stills, texture close-ups, exploded views, assembly animations, and camera walkthroughs. It reads the reference index, prepares an editable scene, and renders locally when available.
 
 ### Without Blender, render stills in Fusion
 
-Use the [Fusion Rendering fallback](.claude/skills/fusion-rendering/) for hero images, finish studies, and orthographic stills. It is already in a Claude Code checkout. For manual installation, upload the [Fusion Rendering skill ZIP](fusion-rendering-skill.zip). Tell Claude which Fusion design and view to render. Claude checks the available Render workspace or local Fusion API. When it cannot render, it provides the scene settings and marks the image pending. The cinematic animation workflow uses Blender.
+Use the [Fusion Rendering fallback](.claude/skills/fusion-rendering/) for hero images, finish studies, and orthographic stills. For manual installation, upload the [Fusion Rendering skill ZIP](fusion-rendering-skill.zip). Tell the assistant which Fusion design and view to render. The assistant checks the available Render workspace or local Fusion API. When it cannot render, it provides the scene settings and marks the image pending. The cinematic animation workflow uses Blender.
 
 ## Find and retrieve a model
 
@@ -99,4 +108,4 @@ Autodesk licenses the Fusion 360 Gallery Dataset for non-commercial research. Re
 
 ## License
 
-The original skills, scripts, and documentation in this repository are available under the [MIT License](LICENSE). Downloaded third-party references retain their publishers’ terms. See the [reference download guide](Reference_Downloads.md) for sources and the Autodesk dataset terms.
+The skills, scripts, and documentation are distributed under the [MIT License](LICENSE). The original copyright notice is included. Downloaded third-party references retain their publishers’ terms. See the [reference download guide](Reference_Downloads.md) for sources and the Autodesk dataset terms.
