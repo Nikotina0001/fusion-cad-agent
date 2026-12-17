@@ -16,6 +16,17 @@ Start every live Fusion task with **Fusion MCP**. Use it to inspect the active d
 
 Use **Computer Use** to interact with the Fusion interface only when a required step is unavailable through MCP or is still blocked after troubleshooting. End the Computer Use activity when Fusion starts loading or the fallback step finishes, where the host supports ending it. Leave Fusion running and return to MCP to continue and verify when available.
 
+### Live spinner test on Windows
+
+Both tests started with a read-only Fusion MCP call. Opening a design’s details in Fusion’s Data Panel showed a blue loading spinner. Both clients stopped UI interaction at that point and returned to Fusion MCP, which reported the active command as `Select`.
+
+| Client | How it stopped Computer Use |
+| --- | --- |
+| ChatGPT desktop with local Codex | The Windows Computer Use tool has no explicit release command in this setup. Codex made no further UI calls after capturing the spinner and resumed through the local Fusion MCP adapter. |
+| Claude Code in Claude Desktop | Claude called `release_full_control` and then `app_release`. Both returned successfully before Claude made its next Fusion MCP call. |
+
+The last UI capture in each test showed the spinner. Its total duration remains unknown.
+
 ## Live Fusion setup
 
 Open a design in Autodesk Fusion on your computer. Enable **Preferences → General → API → Fusion MCP Server** and keep Fusion running. Copy the **URL link** next to the port field. Use that URL even if its port differs from the value in the field. The documented default is `http://127.0.0.1:27182/mcp`. [Autodesk setup guide](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-FusionDesktopMcp/files/ADSKMCP_FusionDesktopMcp_connecting_to_the_fusion_mcp_server_html.html)
