@@ -12,12 +12,12 @@ Based on [fusion-modeling-agent by mattward5500](https://github.com/mattward5500
 
 ## Live Fusion setup
 
-Open a design in Autodesk Fusion on your computer. Enable **Preferences → General → API → Fusion MCP Server** and keep Fusion running. The default endpoint is `http://127.0.0.1:27182/mcp`. Use the port shown in Fusion preferences if you changed it. [Autodesk setup guide](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-FusionDesktopMcp/files/ADSKMCP_FusionDesktopMcp_connecting_to_the_fusion_mcp_server_html.html)
+Open a design in Autodesk Fusion on your computer. Enable **Preferences → General → API → Fusion MCP Server** and keep Fusion running. Copy the **URL link** next to the port field. Use that URL even if its port differs from the value in the field. The documented default is `http://127.0.0.1:27182/mcp`. [Autodesk setup guide](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-FusionDesktopMcp/files/ADSKMCP_FusionDesktopMcp_connecting_to_the_fusion_mcp_server_html.html)
 
 ### ChatGPT desktop and Codex
 
 1. Download [fusion-360-skill.zip](fusion-360-skill.zip) and extract its `fusion-360` folder into `~/.agents/skills/`. For a single checkout, use `.agents/skills/` at the repository root. Restart the client if the skill does not appear. [Codex skill locations](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
-2. In the ChatGPT desktop app, open **Settings → MCP servers → Add server**. Name it `autodesk-fusion`, choose **Streamable HTTP**, and enter the Fusion endpoint. Save and restart. For Codex CLI, run the command below. [OpenAI MCP setup](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
+2. In the ChatGPT desktop app, open **Settings → MCP servers → Add server**. Name it `autodesk-fusion`, choose **Streamable HTTP**, and enter the Fusion endpoint. Save and restart. For Codex CLI, use the command below with the URL you copied. [OpenAI MCP setup](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
 
    ```sh
    codex mcp add autodesk-fusion --url http://127.0.0.1:27182/mcp
@@ -27,12 +27,14 @@ Open a design in Autodesk Fusion on your computer. Enable **Preferences → Gene
 
 ### Claude Code and Claude Desktop
 
-- **Claude Code.** Start Claude Code in this checkout and approve the Fusion connection from [`.mcp.json`](.mcp.json). The project skills load from `.claude/skills/`. If you only want the portable skill, extract [fusion-360-skill.zip](fusion-360-skill.zip) into `~/.claude/skills/` and run `claude mcp add --transport http autodesk-fusion http://127.0.0.1:27182/mcp` in your working project. [Claude Code skills](https://code.claude.com/docs/en/skills#choose-where-skills-load) · [Claude Code MCP setup](https://code.claude.com/docs/en/mcp)
-- **Claude Desktop.** Install **Autodesk Fusion** from the connector directory on the computer running Fusion. Enable the connector in your conversation. If your account supports custom skills, upload [fusion-360-skill.zip](fusion-360-skill.zip) through **Customize → Skills**. [Autodesk connector setup](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-FusionDesktopMcp/files/ADSKMCP_FusionDesktopMcp_connecting_to_the_fusion_mcp_server_html.html) · [Claude skill setup](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+- **Claude Code.** Start Claude Code in this checkout and approve the Fusion connection from [`.mcp.json`](.mcp.json). If the copied URL differs from the default, set `FUSION_MCP_URL` in the terminal before starting Claude Code (PowerShell: `$env:FUSION_MCP_URL = '<fusion-mcp-url>'`, macOS/Linux: `export FUSION_MCP_URL='<fusion-mcp-url>'`). Run `claude mcp list` from the checkout to check the connection. The project skills load from `.claude/skills/`. If you only want the portable skill, extract [fusion-360-skill.zip](fusion-360-skill.zip) into `~/.claude/skills/` and run `claude mcp add --transport http autodesk-fusion <fusion-mcp-url>` in your working project, replacing `<fusion-mcp-url>` with the URL from Fusion. [Claude Code skills](https://code.claude.com/docs/en/skills#choose-where-skills-load) · [Claude Code MCP setup](https://code.claude.com/docs/en/mcp)
+- **Claude Desktop.** Install **Autodesk Fusion** from the connector directory on the computer running Fusion. Match the connector's port to the URL copied from Fusion and enable the connector in your conversation. If your account supports custom skills, upload [fusion-360-skill.zip](fusion-360-skill.zip) through **Customize → Skills**. [Autodesk connector setup](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-FusionDesktopMcp/files/ADSKMCP_FusionDesktopMcp_connecting_to_the_fusion_mcp_server_html.html) · [Claude skill setup](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 
 ### Try a read-only check
 
-> Use the Fusion 360 workflow to report the active design, material, volume, and mass. Make no changes.
+> Use Fusion MCP to report the current command in Fusion. Make no changes.
+
+Approve the read-only tool call if your client prompts. Once it works, try asking for the active design's material, volume, and mass.
 
 The skill also covers [parametric parts and assemblies](.claude/skills/fusion-360/references/modeling.md) and [native engineering drawings and exports](.claude/skills/fusion-360/references/drawings.md). For DeepSeek Harness, extract the same ZIP into `~/.dsh/skills/`. See the [MCP guide](.claude/skills/fusion-360/references/mcp.md) for clients that use the optional local Python adapter.
 
@@ -63,6 +65,12 @@ Rebuild any of the skill ZIPs with `python tools/package_skill.py <skill-name>`.
 3. Give the assistant a sketch or open an existing Fusion freeform model. The assistant uses it to define the design intent, plan editable features, and build and validate the design when live Fusion access is available.
 
 You can start with **“Let’s model something.”** A more specific opening is **“I want a desktop Bluetooth speaker with room for two drivers and a removable rear plate.”** The assistant uses that brief to search before it asks for design geometry. See [Modeling Workflow](.claude/skills/fusion-modeling/references/Modeling_Workflow.md) for both input routes.
+
+## Run or review a static stress study
+
+Use the [Fusion Simulation skill](.claude/skills/fusion-simulation/SKILL.md) to plan load cases, check the mesh and setup, and review stress, displacement, and safety factor. Install it from the [skill ZIP](fusion-simulation-skill.zip) using your client’s skill instructions above.
+
+The [furrow opener soil-load result](.claude/skills/fusion-simulation/references/furrow-opener.md) includes the three Fusion plots and their reported values.
 
 ## Render and animate in Blender
 

@@ -60,7 +60,8 @@ def main():
         (ROOT / relative).mkdir(parents=True, exist_ok=True)
 
     skills = ROOT / ".claude" / "skills"
-    for name in ("fusion-360", "fusion-modeling", "blender-product-rendering", "fusion-rendering"):
+    required_skills = ("fusion-360", "fusion-modeling", "blender-product-rendering", "fusion-rendering", "fusion-simulation")
+    for name in required_skills:
         if not (skills / name / "SKILL.md").is_file():
             parser.exit(1, f"Project skill missing: {name}. Use a fresh checkout or repository archive.\n")
         print(f"Project skill ready: {name}")

@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("skill", nargs="?", default="fusion-modeling",
-                        choices=("fusion-modeling", "fusion-360", "blender-product-rendering", "fusion-rendering"))
+                        choices=("fusion-modeling", "fusion-360", "blender-product-rendering",
+                                 "fusion-rendering", "fusion-simulation"))
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     source = ROOT / ".claude" / "skills" / args.skill
@@ -18,7 +19,7 @@ def main():
     with ZipFile(destination, "w", ZIP_DEFLATED) as package:
         package.write(ROOT / "LICENSE", Path(args.skill) / "LICENSE")
         for file in sorted(source.rglob("*")):
-            if file.is_file() and file.suffix in {".md", ".json", ".py"}:
+            if file.is_file() and file.suffix in {".md", ".json", ".py", ".jpg"}:
                 package.write(file, file.relative_to(source.parent))
     print(destination)
 
