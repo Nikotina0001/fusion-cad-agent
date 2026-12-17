@@ -11,8 +11,14 @@ Use the same workflow in any agent host. Resolve paths from this SKILL.md direct
 
 1. Discover the configured Autodesk Fusion MCP server and list its live tools. Verify the active document, project, folder, stable file ID, version and modified state before editing. Distinguish a drawing from its source and loaded historical occurrences from the latest editable document. Recheck after document switches.
 2. Use the host's MCP client for inspection, execution and verification. Read [MCP access](references/mcp.md) if tools are missing, a call times out, or you need the local HTTP workflow. An API script explicitly offered by the live Fusion MCP tool counts as MCP. Check the installed API definitions before using an unfamiliar operation.
-3. If MCP cannot do a required step, state the limitation and ask before switching to standalone scripts or direct UI modeling unless already authorized. Follow the host's permission rules. A skill does not provide tools, credentials or permission. Without live access, work from supplied evidence and mark live checks unverified.
+3. If MCP cannot complete a required step after troubleshooting, follow [Computer Use fallback](#computer-use-fallback). Ask before switching to standalone scripts unless already authorized. Without live access, work from supplied evidence and mark live checks unverified.
 4. Match the request. Inspection, drafting and title edits do not authorize changes to part geometry, materials, existing datums or other files. Protect unsaved user edits. If saving would also commit unrelated edits, ask first. Keep one writer in a live Fusion session.
+
+## Computer Use fallback
+
+- Open Computer Use only when a specific required step remains blocked through MCP. State the blocker and use the UI only for that step. Ask before direct UI modeling unless already authorized, and follow the host's permission rules.
+- If the UI action starts a load, export, solve, or other wait, stop sending UI input and end the Computer Use activity if the host supports it. Leave Fusion running. Check readiness through MCP when possible. Reopen Computer Use for a targeted check only if the required step is still blocked.
+- As soon as the fallback step or task is complete, end the Computer Use activity using the host's controls. If the host has no explicit end control, stop issuing UI calls. Return to MCP for any remaining work and verification.
 
 ## Choose the task
 

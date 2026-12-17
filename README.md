@@ -14,7 +14,7 @@ Based on [fusion-modeling-agent by mattward5500](https://github.com/mattward5500
 
 Start every live Fusion task with **Fusion MCP**. Use it to inspect the active design, make requested changes, and verify the result.
 
-Use **Computer Use** to interact with the Fusion interface only when a required step is unavailable through MCP or is still blocked after troubleshooting. Limit the UI interaction to that step, then return to MCP to continue and verify when available.
+Use **Computer Use** to interact with the Fusion interface only when a required step is unavailable through MCP or is still blocked after troubleshooting. End the Computer Use activity when Fusion starts loading or the fallback step finishes, where the host supports ending it. Leave Fusion running and return to MCP to continue and verify when available.
 
 ## Live Fusion setup
 
